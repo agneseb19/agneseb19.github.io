@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcola il tuo preventivo · AB Sitelab</title>
+<link rel="icon" href="../assets/brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try {document.documentElement.dataset.theme=localStorage.getItem('ab-theme')||'light'} catch {}</script>
+<link rel="stylesheet" href="preventivo.css">
+<script defer src="../assets/data.js"></script><script defer src="listino.js"></script><script defer src="preventivo.js"></script>
+</head><body>
+<header class="mast"><a class="brand" href="../" aria-label="AB Sitelab, home"><img src="../assets/brand/ab-sitelab-farfalla.png" alt=""><span class="word"><img src="../assets/brand/ab-sitelab-scritta-rosa.png" alt=""></span></a><a id="close" class="exit" href="../">Torna al portfolio <span aria-hidden="true">↗</span></a></header>
+<main class="layout">
+<section class="editor" aria-labelledby="heading">
+<div class="step-line"><span id="counter"></span><span id="phase"></span></div><progress id="progress" max="6" value="1" aria-label="Avanzamento preventivo"></progress>
+<h1 id="heading" tabindex="-1">Calcola il tuo preventivo</h1><p id="intro"></p>
+<noscript>Attiva JavaScript per calcolare il preventivo, oppure scrivi ad agnese.barnaba19@gmail.com.</noscript>
+<div id="fields"></div>
+<form id="request" method="post" action="https://formsubmit.co/agnese.barnaba19@gmail.com" hidden>
+<h2>A chi invio il preventivo?</h2>
+<div class="form-grid">
+<label>Nome e cognome<input name="nome" required autocomplete="name" maxlength="150"></label>
+<label>Nome dell’attività<input name="attivita" required autocomplete="organization" maxlength="180"></label>
+<label>Email<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+<label>Telefono <small>(facoltativo)</small><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label>
+<label class="wide">Eventuali richieste aggiuntive<textarea name="note" rows="3" maxlength="3500"></textarea></label>
+</div>
+<label class="trap" aria-hidden="true">Lascia vuoto<input name="_honey" tabindex="-1" autocomplete="off"></label>
+<details class="terms"><summary>Informativa privacy per la richiesta</summary><p>Agnese Barnaba (AB Sitelab), raggiungibile a <a href="mailto:agnese.barnaba19@gmail.com">agnese.barnaba19@gmail.com</a>, usa i recapiti e le scelte inserite per rispondere alla richiesta e preparare il preventivo. La base del trattamento è l’esecuzione di misure precontrattuali richieste dall’interessato. I campi obbligatori servono per ricontattarti e identificare il progetto.</p><p>Il modulo trasmette i dati tramite FormSubmit e il servizio email. I dati sono conservati per il tempo necessario a gestire la richiesta e gli eventuali obblighi successivi. Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei dati scrivendo al titolare e presentare reclamo al Garante per la protezione dei dati personali. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">Informativa di FormSubmit ↗</a></p></details>
+<label class="consent"><input type="checkbox" name="privacy" required> Ho preso visione dell’informativa privacy.</label>
+<button class="primary" id="submit">Richiedi il preventivo</button><p id="feedback" role="status"></p>
+</form>
+<nav class="actions" aria-label="Passaggi del preventivo"><button id="back" type="button">← Indietro</button><button id="next" type="button" class="primary">Continua <span aria-hidden="true">→</span></button></nav>
+</section>
+<aside class="estimate" aria-label="Stima del progetto"><div class="estimate-inner">
+<span class="eyebrow">Il tuo preventivo</span><dl id="choices"></dl>
+<div id="prices" aria-live="polite" aria-atomic="true"><div><small>Realizzazione indicativa</small><strong id="price"></strong></div><div><small>Gestione mensile</small><b id="monthly"></b></div></div>
+<p>Il prezzo definitivo verrà confermato dopo l’analisi del progetto.</p></div></aside>
+</main>
+</body></html>

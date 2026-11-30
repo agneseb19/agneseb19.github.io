@@ -1,0 +1,17 @@
+.nav-right .quote-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 8px 16px; border-radius: 30px;
+    background: #db0750; color: white; font: 650 14px/1.15 var(--font);
+    text-align: center; text-decoration: none; transition: background .2s, transform .2s;
+}
+.nav-right .quote-link:hover { background: #b30542; transform: translateY(-1px); }
+@media (max-width: 720px) {
+    .nav .nav-right { gap: 7px; }
+    .nav .quote-link, .nav .btn-contact { padding: 9px 11px; font-size: 12px; }
+}
+@media (max-width: 530px) {
+    .nav .brand .word { display: none; }
+    .nav .btn-contact span { display: none; }
+    .nav .nav-right { flex-wrap: wrap; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
