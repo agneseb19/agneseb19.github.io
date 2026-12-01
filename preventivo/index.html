@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try {document.documentElement.dataset.theme=localStorage.getItem('ab-theme')||'light'} catch {}</script>
 <link rel="stylesheet" href="preventivo.css">
-<script defer src="../assets/data.js"></script><script defer src="listino.js"></script><script defer src="preventivo.js"></script>
+<script defer src="../assets/data.js"></script><script defer src="listino.js"></script><script defer src="preventivo.js?v=20261201"></script>
 </head><body>
 <header class="mast"><a class="brand" href="../" aria-label="AB Sitelab, home"><img src="../assets/brand/ab-sitelab-farfalla.png" alt=""><span class="word"><img src="../assets/brand/ab-sitelab-scritta-rosa.png" alt=""></span></a><a id="close" class="exit" href="../">Torna al portfolio <span aria-hidden="true">↗</span></a></header>
 <main class="layout">
@@ -30,6 +30,7 @@
 <details class="terms"><summary>Informativa privacy per la richiesta</summary><p>Agnese Barnaba (AB Sitelab), raggiungibile a <a href="mailto:agnese.barnaba19@gmail.com">agnese.barnaba19@gmail.com</a>, usa i recapiti e le scelte inserite per rispondere alla richiesta e preparare il preventivo. La base del trattamento è l’esecuzione di misure precontrattuali richieste dall’interessato. I campi obbligatori servono per ricontattarti e identificare il progetto.</p><p>Il modulo trasmette i dati tramite FormSubmit e il servizio email. I dati sono conservati per il tempo necessario a gestire la richiesta e gli eventuali obblighi successivi. Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei dati scrivendo al titolare e presentare reclamo al Garante per la protezione dei dati personali. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">Informativa di FormSubmit ↗</a></p></details>
 <label class="consent"><input type="checkbox" name="privacy" required> Ho preso visione dell’informativa privacy.</label>
 <button class="primary" id="submit">Richiedi il preventivo</button><p id="feedback" role="status"></p>
+<a id="email-fallback" href="mailto:agnese.barnaba19@gmail.com" hidden>Apri la tua app email con il riepilogo compilato ↗</a>
 </form>
 <nav class="actions" aria-label="Passaggi del preventivo"><button id="back" type="button">← Indietro</button><button id="next" type="button" class="primary">Continua <span aria-hidden="true">→</span></button></nav>
 </section>

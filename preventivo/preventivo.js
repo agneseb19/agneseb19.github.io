@@ -187,21 +187,48 @@
     e.preventDefault();if(pending)return;
     const form=e.currentTarget, data=new FormData(form), feedback=$('feedback');
     if(data.get('_honey'))return;
+    const fallback=$('email-fallback');
+    const emailBody=['Nome: '+data.get('nome'),'Attività: '+data.get('attivita'),'Email: '+data.get('email'),
+      'Telefono: '+data.get('telefono'),'Note: '+data.get('note'),'',requestText()].join('\n');
+    fallback.href='mailto:agnese.barnaba19@gmail.com?subject='+encodeURIComponent('AB Sitelab · Richiesta di preventivo')+'&body='+encodeURIComponent(emailBody);
+    fallback.hidden=true;
+    if(navigator.onLine===false){
+      feedback.textContent='Sei offline. La richiesta non è stata inviata. Riconnettiti e riprova: i dati sono ancora qui.';
+      fallback.hidden=false;return;
+    }
     pending=true;$('submit').disabled=true;$('back').disabled=true;feedback.textContent='Invio in corso…';
-    const timeout=new AbortController(),timer=setTimeout(()=>timeout.abort(),25000);
+    form.setAttribute('aria-busy','true');
+    const timeout=new AbortController(),timer=setTimeout(()=>timeout.abort(),45000);
+    let status;
+    const failure=code=>Object.assign(new Error(code),{code});
     try {
       const payload=Object.fromEntries(data);
       Object.assign(payload,{_url:'https://agneseb19.github.io/preventivo/',_subject:'AB Sitelab · Richiesta di preventivo',_template:'table',privacy:'Informativa letta',preventivo:requestText()});
       const res=await fetch('https://formsubmit.co/ajax/agnese.barnaba19@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:timeout.signal});
+      status=res.status;
+      if(status===429)throw failure('rate-limit');
+      if(!res.ok)throw failure('service');
       const result=await res.json();
-      if(!res.ok || String(result.success)!=='true' || /activat|confirm your email/i.test(result.message||''))throw Error();
+      if(/activat|confirm your email/i.test(result?.message||''))throw failure('activation');
+      if(!result || ![true,'true'].includes(result.success))throw failure('unconfirmed');
       feedback.textContent='Richiesta inviata. Agnese ti ricontatterà all’indirizzo indicato.';
       form.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);
       try {sessionStorage.removeItem(key)} catch {}
-    } catch {
-      feedback.textContent='Invio non confermato. I dati sono ancora qui. Riprova oppure scarica il PDF e scrivi ad agnese.barnaba19@gmail.com.';
+    } catch(error) {
+      const code=timeout.signal.aborted?'timeout':error.code||'unconfirmed';
+      const messages={
+        activation:'Il servizio di invio deve essere attivato. Invia la richiesta tramite email usando il link qui sotto.',
+        'rate-limit':'Il servizio ha ricevuto troppe richieste. Attendi qualche minuto prima di riprovare, oppure usa il link email qui sotto.',
+        service:'Il servizio non ha confermato la richiesta. Potrebbe essere già arrivata: evita invii ripetuti. Per verificare, scrivi ad Agnese usando il link qui sotto.',
+        timeout:'La conferma sta impiegando troppo tempo. La richiesta potrebbe essere già arrivata: evita invii ripetuti. Per verificare, scrivi ad Agnese usando il link qui sotto.',
+        unconfirmed:'Non è stato possibile verificare l’esito. La richiesta potrebbe essere già arrivata: evita invii ripetuti. Per verificare, scrivi ad Agnese usando il link qui sotto.'
+      };
+      feedback.textContent=(messages[code]||messages.unconfirmed)+' I dati sono ancora qui.';
+      // Only diagnostic categories: never log contact details or the quote payload.
+      console.warn('Invio preventivo:',{code,status});
+      fallback.hidden=false;
       $('submit').disabled=false;$('back').disabled=false;
-    } finally {clearTimeout(timer);pending=false;}
+    } finally {clearTimeout(timer);pending=false;form.removeAttribute('aria-busy');}
   });
   let pdfReady;
   $('fields').addEventListener('click',async event=>{
