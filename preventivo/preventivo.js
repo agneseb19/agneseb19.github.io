@@ -12,7 +12,7 @@
     'Scegli la struttura più vicina alla tua attività. Gli esempi si aprono in una nuova scheda.',
     'Guarda come cambia l’esperienza di chi visita il sito.',
     'Apri le categorie che ti interessano. Aggiungi solo ciò che serve realizzare.',
-    'Dopo la pubblicazione il sito ha bisogno di essere mantenuto. La manutenzione mensile è obbligatoria e regolata da contratto scritto: hosting e dominio sono inclusi e i primi 30 giorni sono gratuiti.',
+    '',
     'Controlla le scelte, scarica la tua copia e lascia i recapiti per ricevere il preventivo definitivo.'
   ];
   const detail = {
@@ -86,24 +86,6 @@
     return '<fieldset class="plan-picker"><legend class="sr">Scegli il piano di manutenzione</legend>'+
       Object.entries(L.plans).map(([id,p])=>'<label class="plan-pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span class="plan-name">'+esc(p.name)+'</span><span class="plan-price">'+esc(L.money(p.price))+'<i>/mese</i></span><span class="plan-for">'+esc(p.bestFor)+'</span></label>').join('')+'</fieldset>';
   }
-  // Una riga di confronto: in rosa le celle che migliorano rispetto al piano precedente.
-  function compareRow(label,values) {
-    return '<tr><th scope="row">'+esc(label)+'</th>'+values.map((v,i)=>{
-      const css=['up'].filter(()=>i>0 && v!==values[i-1] && v!=='—');
-      if(planIds[i]===state.plan)css.push('sel');
-      const text=v==='✓'?'<span aria-hidden="true">✓</span><span class="sr">Incluso</span>':v==='—'?'<span aria-hidden="true">—</span><span class="sr">Non incluso</span>':esc(v);
-      return '<td data-col="'+planIds[i]+'"'+(css.length?' class="'+css.join(' ')+'"':'')+'>'+text+'</td>';
-    }).join('')+'</tr>';
-  }
-  function compareTable() {
-    const head='<tr><td></td>'+planIds.map(id=>'<th scope="col" data-col="'+id+'"'+(id===state.plan?' class="sel"':'')+'>'+esc(L.plans[id].name)+'</th>').join('')+'</tr>';
-    const sub=t=>'<tr class="care-sub"><th colspan="4" scope="colgroup">'+esc(t)+'</th></tr>';
-    const included=from=>planIds.map((id,i)=>i>=planIds.indexOf(from)?'✓':'—');
-    const services=L.careServices.flatMap(g=>g.items.map(([t])=>compareRow(t,included(g.from)))).join('');
-    return '<div class="care-compare"><table><caption class="sr">Confronto dei piani di manutenzione</caption><thead>'+head+'</thead><tbody>'+
-      sub('Ore e tempi')+L.careTimes.map(([label,v])=>compareRow(label,v)).join('')+sub('Servizi')+services+'</tbody></table></div>'+
-      '<p class="care-legend"><span class="dot" aria-hidden="true"></span>In rosa: ciò che ottieni in più rispetto al piano precedente.</p>';
-  }
   // Tutto ciò che comprende il piano scelto: tempi, servizi inclusi e servizi non inclusi.
   function planDetail() {
     const index=planIds.indexOf(state.plan), plan=L.plans[state.plan];
@@ -118,10 +100,9 @@
       (no.length?'<h4 class="list-title">Non inclusi in questo piano</h4><ul class="svc-list off">'+no.join('')+'</ul>':'<p class="all-in">Questo piano comprende tutti i servizi di manutenzione.</p>');
   }
   function plans() {
-    return '<h2 class="care-title">1. Scegli il piano</h2>'+planPicker()+
+    return '<div class="care-why"><h2 class="care-title">Perché un canone mensile</h2><p>'+esc(L.careWhy)+'</p></div>'+
+      '<h2 class="care-title">Scegli il piano</h2>'+planPicker()+
       '<section id="plan-detail" class="plan-detail" aria-live="polite">'+planDetail()+'</section>'+
-      '<h2 class="care-title">2. Confronta i piani</h2>'+compareTable()+
-      '<div class="care-why"><h2 class="care-title">Perché un canone mensile</h2><p>'+esc(L.careWhy)+'</p></div>'+
       '<h2 class="care-title">Condizioni del contratto</h2><ul class="terms-list">'+L.careTermsList.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
   }
   function conditions(label,body) {
@@ -162,7 +143,7 @@
   }
   function render(focus=false) {
     const n=state.step;
-    $('heading').textContent=titles[n]; $('intro').textContent=intros[n];
+    $('heading').textContent=titles[n]; $('intro').textContent=intros[n]; $('intro').hidden=!intros[n];
     $('phase').textContent=phases[n]; $('counter').textContent='Passo 0'+(n+1)+' / 06'; $('progress').value=n+1;
     let html='';
     if(n===0)html=options('project',L.projects)+'<label class="field" id="url-wrap" '+(state.project==='redesign'?'':'hidden')+'>Link del sito attuale (facoltativo)<input id="current-url" type="url" inputmode="url" placeholder="https://tuosito.it" maxlength="1600" value="'+esc(state.url)+'"></label>';
@@ -182,7 +163,7 @@
       state[el.name]=el.value;
       if(el.name==='project')$('url-wrap').hidden=el.value!=='redesign';
       if(el.name==='type')$('platform-wrap').hidden=el.value!=='shop';
-      if(el.name==='plan'){document.querySelectorAll('[data-col]').forEach(c=>c.classList.toggle('sel',c.dataset.col===el.value));$('plan-detail').innerHTML=planDetail();}
+      if(el.name==='plan')$('plan-detail').innerHTML=planDetail();
     } else if(el.id==='current-url') {el.setCustomValidity('');state.url=el.value.trim();}
     else if(el.id==='platform')state.platform=el.value;
     else if(el.dataset.extra) {

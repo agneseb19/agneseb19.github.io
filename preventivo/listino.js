@@ -41,7 +41,7 @@ const Listino = (() => {
       ['Risultati e classifiche','Aggiorno risultati, classifiche e dati che cambiano spesso, per esempio dopo ogni partita di una società sportiva.']
     ]}
   ];
-  const careWhy = 'Un sito non si esaurisce con la pubblicazione. Hosting, dominio e certificato di sicurezza vanno pagati e rinnovati; pagine, moduli e velocità vanno controllati; contenuti e protezioni vanno aggiornati. Il canone copre questi costi e il tempo di lavoro necessario, così il sito resta online, sicuro e aggiornato senza che tu debba occupartene.';
+  const careWhy = 'Un sito non si esaurisce con la pubblicazione. Hosting, dominio e certificato di sicurezza vanno pagati e rinnovati; pagine, moduli e velocità vanno controllati; contenuti e protezioni vanno aggiornati. Il canone copre questi costi e il tempo di lavoro necessario, così il sito resta online, sicuro e aggiornato senza che tu debba occupartene. Per questo la manutenzione mensile è obbligatoria ed è regolata da un contratto scritto. I primi 30 giorni sono gratuiti.';
   const groups = {
     media:'Identità e contenuti', tools:'Catalogo e servizi', connect:'Contatti e integrazioni',
     pages:'Pagine e lingue', commerce:'Extra e-commerce'
