@@ -206,7 +206,7 @@
       'Realizzazione indicativa: '+q.total,'Manutenzione mensile: '+L.plans[state.plan].name+' · '+q.monthly,...notes()].join('\n');
   }
   // Chiave pubblica di Web3Forms (non è un segreto: è pensata per stare nel sito).
-  const WEB3FORMS_KEY='';
+  const WEB3FORMS_KEY='ec16e3bd-1fb9-4fcb-a15a-3724245d535b';
   let pending=false;
   $('request').addEventListener('submit',async e=>{
     e.preventDefault();if(pending)return;
