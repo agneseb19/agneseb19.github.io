@@ -81,15 +81,37 @@
         return '<div class="option"><label class="pick"><input type="radio" name="'+field+'" value="'+id+'" '+(state[field]===id?'checked':'')+'><span><strong>'+esc(label)+'</strong><small>'+esc(detail[id])+'</small></span></label>'+(gallery?preview(id):'')+'</div>';
       }).join('')+'</fieldset>';
   }
-  function planCard(id,p) {
-    const stats=p.stats.map(([value,label,up])=>'<li'+(up?' class="up"':'')+'><b>'+esc(value)+'</b><span>'+esc(label)+'</span></li>').join('');
-    const features=p.features.map(([title,text])=>'<li><b>'+esc(title)+'</b><span>'+esc(text)+'</span></li>').join('');
-    return '<div class="option plan"><label class="pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span><strong>'+esc(p.name)+' · '+esc(L.monthly(id))+'</strong><em><b>Adatto a</b> '+esc(p.bestFor)+'</em><small>'+esc(p.summary)+'</small></span></label>'+
-      '<div class="plan-body"><ul class="plan-stats" aria-label="'+esc('Tempi del piano '+p.name)+'">'+stats+'</ul><p class="plan-list-title">'+esc(p.listTitle)+'</p><ul class="plan-features">'+features+'</ul></div></div>';
+  const planIds=Object.keys(L.plans);
+  function planPicker() {
+    return '<fieldset class="plan-picker"><legend class="sr">Scegli il piano di gestione</legend>'+
+      Object.entries(L.plans).map(([id,p])=>'<label class="plan-pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span class="plan-name">'+esc(p.name)+'</span><span class="plan-price">'+esc(L.money(p.price))+'<i>/mese</i></span><span class="plan-for">'+esc(p.bestFor)+'</span></label>').join('')+'</fieldset>';
+  }
+  // Una riga di confronto: in rosa le celle che migliorano rispetto al piano precedente.
+  function compareRow(label,values) {
+    return '<tr><th scope="row">'+esc(label)+'</th>'+values.map((v,i)=>{
+      const css=['up'].filter(()=>i>0 && v!==values[i-1] && v!=='—');
+      if(planIds[i]===state.plan)css.push('sel');
+      const text=v==='✓'?'<span aria-hidden="true">✓</span><span class="sr">Incluso</span>':v==='—'?'<span aria-hidden="true">—</span><span class="sr">Non incluso</span>':esc(v);
+      return '<td data-col="'+planIds[i]+'"'+(css.length?' class="'+css.join(' ')+'"':'')+'>'+text+'</td>';
+    }).join('')+'</tr>';
+  }
+  function compareTable() {
+    const head='<tr><td></td>'+planIds.map(id=>'<th scope="col" data-col="'+id+'"'+(id===state.plan?' class="sel"':'')+'>'+esc(L.plans[id].name)+'</th>').join('')+'</tr>';
+    const sub=t=>'<tr class="care-sub"><th colspan="4" scope="colgroup">'+esc(t)+'</th></tr>';
+    const included=from=>planIds.map((id,i)=>i>=planIds.indexOf(from)?'✓':'—');
+    const services=L.careServices.flatMap(g=>g.row?[compareRow(g.row,included(g.from))]:g.items.map(([t])=>compareRow(t,included(g.from)))).join('');
+    return '<div class="care-compare"><table><caption class="sr">Confronto dei piani di gestione</caption><thead>'+head+'</thead><tbody>'+
+      sub('Ore e tempi')+L.careTimes.map(([label,v])=>compareRow(label,v)).join('')+sub('Servizi')+services+'</tbody></table></div>'+
+      '<p class="care-legend"><span class="dot" aria-hidden="true"></span>In rosa: ciò che ottieni in più rispetto al piano precedente.</p>';
+  }
+  function serviceDetails() {
+    return '<div class="care-services"><h2 class="care-title">Cosa comprende ogni servizio</h2>'+L.careServices.map(g=>
+      '<h3>'+esc(g.label)+'</h3>'+g.items.map(([t,text])=>'<details class="svc"><summary>'+esc(t)+'</summary><p>'+esc(text)+'</p></details>').join('')).join('')+'</div>';
   }
   function plans() {
-    return '<div class="care-why"><p class="plan-list-title">Perché un canone mensile</p><p>'+esc(L.careWhy)+'</p></div><p class="hint">In rosa: ciò che ottieni in più rispetto al piano precedente.</p><fieldset class="options plans"><legend class="sr">'+esc(titles[state.step])+'</legend>'+
-      Object.entries(L.plans).map(([id,p])=>planCard(id,p)).join('')+'</fieldset>';
+    return '<h2 class="care-title">1. Scegli il piano</h2>'+planPicker()+
+      '<h2 class="care-title">2. Confronta i piani</h2>'+compareTable()+
+      '<div class="care-why"><h2 class="care-title">Perché un canone mensile</h2><p>'+esc(L.careWhy)+'</p></div>'+serviceDetails();
   }
   function conditions(label,body) {
     return '<details class="terms"><summary>'+esc(label)+'</summary><p>'+esc(body)+'</p></details>';
@@ -149,6 +171,7 @@
       state[el.name]=el.value;
       if(el.name==='project')$('url-wrap').hidden=el.value!=='redesign';
       if(el.name==='type')$('platform-wrap').hidden=el.value!=='shop';
+      if(el.name==='plan')document.querySelectorAll('[data-col]').forEach(c=>c.classList.toggle('sel',c.dataset.col===el.value));
     } else if(el.id==='current-url') {el.setCustomValidity('');state.url=el.value.trim();}
     else if(el.id==='platform')state.platform=el.value;
     else if(el.dataset.extra) {
@@ -190,6 +213,8 @@
     return [...choiceRows().map(([k,v])=>k+': '+v),...q.rows.map(r=>r.label+': '+L.amount(r.low,r.high)),
       'Realizzazione indicativa: '+q.total,'Gestione: '+L.plans[state.plan].name+' · '+q.monthly,...notes()].join('\n');
   }
+  // Chiave pubblica di Web3Forms (non è un segreto: è pensata per stare nel sito).
+  const WEB3FORMS_KEY='';
   let pending=false;
   $('request').addEventListener('submit',async e=>{
     e.preventDefault();if(pending)return;
@@ -210,9 +235,13 @@
     let status;
     const failure=code=>Object.assign(new Error(code),{code});
     try {
-      const payload=Object.fromEntries(data);
-      Object.assign(payload,{_url:'https://agneseb19.github.io/preventivo/',_subject:'AB Sitelab · Richiesta di preventivo',_template:'table',privacy:'Informativa letta',preventivo:requestText()});
-      const res=await fetch('https://formsubmit.co/ajax/agnese.barnaba19@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:timeout.signal});
+      const payload=Object.fromEntries(data);delete payload._honey;
+      const subject='AB Sitelab · Richiesta di preventivo';
+      Object.assign(payload,{privacy:'Informativa letta',preventivo:requestText()});
+      // Web3Forms quando la chiave è impostata, altrimenti FormSubmit.
+      const endpoint=WEB3FORMS_KEY?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/agnese.barnaba19@gmail.com';
+      Object.assign(payload,WEB3FORMS_KEY?{access_key:WEB3FORMS_KEY,subject,from_name:'Configuratore AB Sitelab',replyto:payload.email}:{_url:'https://agneseb19.github.io/preventivo/',_subject:subject,_template:'table'});
+      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:timeout.signal});
       status=res.status;
       if(status===429)throw failure('rate-limit');
       if(!res.ok)throw failure('service');
