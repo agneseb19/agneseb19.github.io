@@ -3,7 +3,7 @@
   const L = Listino;
   const $ = id => document.getElementById(id);
   const key = 'ab-sitelab.preventivo.v1';
-  const state = {step:0,project:'',url:'',type:'',style:'',platform:'existing',extras:{},plan:'none'};
+  const state = {step:0,project:'',url:'',type:'',style:'',platform:'existing',extras:{},plan:'essential'};
   const platforms = {existing:'Su piattaforma esistente',custom:'Sviluppo da zero'};
   const titles = ['Da dove partiamo?', 'Che sito hai in mente?', 'Come vuoi raccontarti?', 'Cosa deve fare il sito?', 'Chi seguirà il sito?', 'Il tuo progetto, in dettaglio.'];
   const phases = ['Il progetto','La struttura','L’esperienza','Le funzionalità','La gestione','Il riepilogo'];
@@ -12,7 +12,7 @@
     'Scegli la struttura più vicina alla tua attività. Gli esempi si aprono in una nuova scheda.',
     'Guarda come cambia l’esperienza di chi visita il sito.',
     'Apri le categorie che ti interessano. Aggiungi solo ciò che serve realizzare.',
-    'Scegli quanto supporto desideri dopo la pubblicazione.',
+    'La gestione mensile è obbligatoria e regolata da contratto scritto. Hosting e dominio sono inclusi e i primi 30 giorni sono gratuiti.',
     'Controlla le scelte, scarica la tua copia e lascia i recapiti per ricevere il preventivo definitivo.'
   ];
   const detail = {
@@ -79,7 +79,7 @@
     return '<fieldset class="options '+(gallery?'gallery':'')+'"><legend class="sr">'+esc(titles[state.step])+'</legend>'+
       Object.entries(values).map(([id,label])=>{
         const plan=field==='plan';
-        const name=plan?label[0]+(id==='none'?'':' · '+L.monthly(id)):label;
+        const name=plan?label[0]+' · '+L.monthly(id):label;
         return '<div class="option"><label class="pick"><input type="radio" name="'+field+'" value="'+id+'" '+(state[field]===id?'checked':'')+'><span><strong>'+esc(name)+'</strong><small>'+esc(plan?label[2]:detail[id])+'</small></span></label>'+(gallery?preview(id):'')+'</div>';
       }).join('')+'</fieldset>';
   }
@@ -96,7 +96,7 @@
     return '<div class="addon"><label for="x-'+id+'"><b>'+esc(name)+'</b><small>'+esc(info)+'</small></label><input id="x-'+id+'" data-extra="'+id+'" '+(qty?'type="number" inputmode="numeric" min="0" max="9999" step="1" value="'+n+'"':'type="checkbox" '+(n?'checked':''))+'></div>';
   }
   function extras() {
-    const hint=state.type==='shop'?'Il catalogo prodotti e i primi 20 prodotti sono inclusi. Se una funzione è già fornita dalla piattaforma, lasciala deselezionata.':'Il modulo di contatto standard è incluso. Scegli il form di prenotazione solo per le richieste di appuntamento.';
+    const hint=state.type==='shop'?'Il catalogo prodotti e i primi 20 prodotti sono inclusi. Se una funzione è già fornita dalla piattaforma, lasciala deselezionata.':'Il modulo di contatto standard è incluso. Scegli il modulo di prenotazione solo per le richieste di appuntamento.';
     return '<p class="hint">'+hint+'</p>'+Object.entries(L.groups).filter(([g])=>g!=='commerce'||state.type==='shop').map(([g,label])=>
       '<details class="group"><summary>'+label+'</summary>'+(g==='pages'?'<p class="hint">Conta soltanto le pagine e le sezioni in più rispetto al pacchetto scelto.</p>':'')+
       Object.entries(L.extra).filter(([id,v])=>v[1]===g && L.available(id,state.type)).map(([id,v])=>extraLine(id,v)).join('')+'</details>').join('')+
@@ -115,8 +115,8 @@
     const q=L.calculate(state);
     return choiceRows().map(r=>priceLine(...r)).join('')+q.rows.map(r=>priceLine(r.label,L.amount(r.low,r.high))).join('')+
       (q.rows.length===1?priceLine('Funzionalità aggiuntive','Nessuna'):'')+priceLine('Realizzazione indicativa',q.total,'summary-total')+
-      priceLine('Gestione · '+L.plans[state.plan][0],q.monthly)+notes().map(n=>'<p class="note">'+esc(n)+'</p>').join('')+
-      conditions('Cosa comprende il pacchetto',L.included)+conditions('Condizioni di gestione',L.careTerms)+
+      priceLine('Gestione · '+L.plans[state.plan][0],q.monthly+' · primi 30 giorni gratuiti')+notes().map(n=>'<p class="note">'+esc(n)+'</p>').join('')+
+      conditions('Cosa comprende il pacchetto',L.included)+conditions('Incluso nella gestione',L.careIncluded)+conditions('Condizioni del servizio',L.careTerms)+
       '<button type="button" id="download" class="pdf">Scarica il riepilogo PDF ↓</button><p id="pdf-status" role="status"></p>';
   }
   function render(focus=false) {
@@ -128,7 +128,7 @@
     if(n===1)html=options('type',L.types,true)+'<label class="field" id="platform-wrap" '+(state.type==='shop'?'':'hidden')+'>Come sarà sviluppato il negozio?<select id="platform">'+Object.entries(platforms).map(([v,t])=>'<option value="'+v+'" '+(v===state.platform?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
     if(n===2)html=options('style',L.styles,true);
     if(n===3)html=extras();
-    if(n===4)html=options('plan',L.plans)+conditions('Ore e condizioni del servizio',L.careTerms);
+    if(n===4)html=options('plan',L.plans)+conditions('Incluso in tutti i piani',L.careIncluded)+conditions('Condizioni del servizio',L.careTerms);
     if(n===5)html=summary();
     $('fields').innerHTML=html;
     $('request').hidden=n!==5; $('back').hidden=n===0; $('next').hidden=n===5;
@@ -243,7 +243,7 @@
       await pdfReady;
       const q=L.calculate(state);
       await downloadQuote({choices:choiceRows(),rows:q.rows.map(r=>[r.label,L.amount(r.low,r.high)]),total:q.total,
-        plan:L.plans[state.plan][0]+' · '+q.monthly,notes:[...notes(),L.included,L.careTerms]});
+        plan:L.plans[state.plan][0]+' · '+q.monthly,notes:[...notes(),L.included,L.careIncluded,L.careTerms]});
       status.textContent='Il PDF è pronto per il download.';
     } catch {pdfReady=null;status.textContent='Download non riuscito. Riprova.';} finally {button.disabled=false;}
   });

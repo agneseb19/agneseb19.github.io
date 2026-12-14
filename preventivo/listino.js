@@ -7,13 +7,11 @@ const Listino = (() => {
   };
   const styles = {static: 'Statico', animated: 'Animato', immersive: 'Immersivo / 3D', unsure: 'Non so quale scegliere'};
   const base = {landing: [500,800,1500], small: [1000,1500,2200], medium: [1500,2300,3000], shop: [2000,3000,4500]};
+  // Gestione mensile obbligatoria: hosting e dominio inclusi, primi 30 giorni gratuiti.
   const plans = {
-    none: ['Nessun abbonamento',0,'Interventi su richiesta a 35 € per 30 minuti, 70 € per ora o 100 € per ora per le urgenze.'],
-    basic: ['Basic',70,'1 ora al mese. Presa in carico entro 3 giorni lavorativi. Controlli di sito, link, form e responsive. Aggiornamenti di testi, immagini, prezzi e orari.'],
-    standard: ['Standard',150,'2 ore al mese. Presa in carico entro 2 giorni lavorativi. Include Basic, controlli su animazioni e prestazioni, aggiornamenti di cataloghi, menu e promozioni.'],
-    premium: ['Premium',250,'4 ore al mese. Presa in carico entro 1 giorno lavorativo. Include Standard, e-commerce, AI, backup ove previsti e piccoli ritocchi grafici. Da 250 € per progetti complessi.'],
-    weekly: ['Weekly Management',400,'6 ore al mese, una sessione programmata a settimana. Include Premium e la pubblicazione di notizie, eventi, risultati e calendari.'],
-    full: ['Full Management',650,'10 ore al mese, fino a 3 sessioni a settimana. Include Weekly, aggiornamenti frequenti, banner e report mensile.']
+    essential: ['Essential',150,'Gestione e piccole modifiche. 3 ore di modifica al mese, controlli mensili di tutte le funzionalità, presa in carico entro 24 ore e piccole modifiche entro 3 giorni.'],
+    advanced: ['Advanced',300,'Cataloghi, offerte e prodotti. Tutto Essential, con 6 ore al mese, controlli ogni 2 settimane e piccole modifiche entro 2 giorni. Include gestione di cataloghi e prodotti, offerte e promozioni e controlli SEO più approfonditi.'],
+    dynamic: ['Dynamic',400,'Notizie e aggiornamenti settimanali. Tutto Advanced, con 10 ore al mese, controlli settimanali, presa in carico in giornata e piccole modifiche entro 1 giorno. Include aggiornamenti programmati ogni settimana, notizie, eventi, calendari, risultati e classifiche.']
   };
   const groups = {
     media:'Identità e contenuti', tools:'Catalogo e servizi', connect:'Contatti e integrazioni',
@@ -23,13 +21,12 @@ const Listino = (() => {
   const extra = {
     logo:['Progettazione logo','media',150], video:['Video AI personalizzato','media',100,200,'qty'],
     asset:['Asset 3D personalizzato','media',150,400,'qty'], catalog:['Catalogo digitale','tools',200,null,'catalog'],
-    search:['Ricerca interna','tools',50], filters:['Filtri','tools',70], favorites:['Preferiti','tools',100],
-    menu:['Menu digitale','tools',100], booking:['Form di prenotazione','connect',70],
+    search:['Ricerca interna','tools',50], filters:['Filtri di ricerca','tools',70], favorites:['Preferiti','tools',100],
+    config:['Configuratore interattivo','tools',500,null], booking:['Modulo di prenotazione','connect',70],
     calendar:['Calendario appuntamenti','connect',300,null], area:['Area riservata','connect',300,null],
-    config:['Configuratore interattivo','tools',500,null], newsletter:['Newsletter','connect',100],
-    reviews:['Integrazione recensioni','connect',50], ai:['AI operativa','connect',500,null],
+    reviews:['Integrazione recensioni','connect',50], google:['Creazione scheda Google','connect',30],
     staticPage:['Pagina statica extra','pages',100,100,'qty'], animatedPage:['Pagina animata extra','pages',150,150,'qty'],
-    immersivePage:['Pagina immersiva extra','pages',250,250,'qty'], section:['Sezione aggiuntiva','pages',50,100,'qty'],
+    immersivePage:['Pagina immersiva extra','pages',250,250,'qty'],
     language:['Lingua aggiuntiva','pages',0,0,'qty'],
     pack10:['Blocco di 10 prodotti aggiuntivi','commerce',50,50,'qty'],
     pack50:['Blocco di 50 prodotti aggiuntivi','commerce',200,200,'qty'],
@@ -38,16 +35,17 @@ const Listino = (() => {
     loyalty:['Programma fedeltà','commerce',250,400], gift:['Gift card','commerce',150]
   };
   const disclaimer = "Il prezzo calcolato rappresenta una stima indicativa. Il preventivo definitivo sarà formulato dopo un'analisi delle esigenze del progetto.";
-  const exclusions = 'Dominio, hosting, licenze e imposte eventualmente applicabili esclusi.';
-  const included = 'Grafica e sviluppo responsive, SEO tecnica di base, form standard, link social, WhatsApp e Google Maps. Due cicli di revisioni, test e pubblicazione. Correzione bug per 30 giorni dalla consegna.';
-  const careTerms = 'Pagamento anticipato. Ore mensili complessive e non cumulabili. Ore extra per abbonati a 50 €/ora. Contenuti forniti dal cliente. Nuove pagine, funzionalità, social, servizi esterni e urgenze nel weekend esclusi. La presa in carico indica l’avvio della lavorazione.';
+  const exclusions = 'Hosting e dominio inclusi nella gestione mensile. Licenze esterne a pagamento e imposte eventualmente applicabili escluse.';
+  const included = 'Design e sviluppo responsive, SEO tecnica di base. Form standard, social, WhatsApp e Google Maps. Due cicli di revisioni, test, pubblicazione e correzione bug per 30 giorni.';
+  const careIncluded = 'In tutti i piani: hosting e dominio, privacy, sicurezza e antispam, assistenza, correzione dei problemi ordinari, controllo della velocità e presenza su Google, aggiornamento di testi e immagini e piccoli ritocchi grafici.';
+  const careTerms = 'Piano mensile obbligatorio con contratto scritto: il piano minimo è stabilito secondo funzionalità e frequenza degli aggiornamenti. Durata minima 12 mesi dalla pubblicazione; primi 30 giorni gratuiti, quindi 11 mensilità a pagamento nel primo anno. Rinnovo automatico annuale, salvo disdetta almeno 30 giorni prima della scadenza; passaggio a un piano superiore in qualsiasi momento, a uno inferiore alla scadenza annuale. Pagamento mensile entro il giorno 10. Ore mensili complessive e non cumulabili; ore extra 50 €/ora previa approvazione. La manutenzione tecnica ordinaria non riduce le ore di modifica. Nuove pagine, sezioni, funzionalità, animazioni, redesign e interventi straordinari sono valutati a parte. Assistenza dal lunedì al venerdì, festivi esclusi, via WhatsApp o email; i tempi indicano la presa in carico. Abbonamenti esterni a pagamento a carico del cliente. Nessuna garanzia di posizionamento; report e analisi visite esclusi.';
   const money = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
   function amount(low, high) {
     if (low == null) return 'Su preventivo';
     if (high == null) return 'Da ' + money(low);
     return low === high ? money(low) : money(low) + ' – ' + money(high);
   }
-  const monthly = plan => (plan === 'premium' ? 'Da ' : '') + money(plans[plan][1]) + '/mese';
+  const monthly = plan => money(plans[plan][1]) + '/mese';
   function available(id, type) {
     if (id === 'catalog') return type !== 'shop';
     return extra[id][1] !== 'commerce' || type === 'shop';
@@ -76,5 +74,5 @@ const Listino = (() => {
     const high = rows.some(row=>row.high == null) ? null : rows.reduce((sum,row)=>sum+row.high,0);
     return {rows, total:amount(low,high), monthly:monthly(s.plan)};
   }
-  return {projects,types,styles,groups,plans,extra,amount,money,monthly,calculate,available,disclaimer,exclusions,included,careTerms};
+  return {projects,types,styles,groups,plans,extra,amount,money,monthly,calculate,available,disclaimer,exclusions,included,careIncluded,careTerms};
 })();
