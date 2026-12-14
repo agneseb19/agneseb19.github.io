@@ -206,7 +206,7 @@
     }
     pending=true;$('submit').disabled=true;$('back').disabled=true;feedback.textContent='Invio in corso…';
     form.setAttribute('aria-busy','true');
-    const timeout=new AbortController(),timer=setTimeout(()=>timeout.abort(),45000);
+    const timeout=new AbortController(),timer=setTimeout(()=>timeout.abort(),15000);
     let status;
     const failure=code=>Object.assign(new Error(code),{code});
     try {
