@@ -94,7 +94,21 @@ const Listino = (() => {
   const exclusions = 'Hosting e dominio inclusi nella gestione mensile. Licenze esterne a pagamento e imposte eventualmente applicabili escluse.';
   const included = 'Design e sviluppo responsive, SEO tecnica di base. Form standard, social, WhatsApp e Google Maps. Due cicli di revisioni, test, pubblicazione e correzione bug per 30 giorni.';
   const careIncluded = 'In tutti i piani: hosting e dominio, privacy, sicurezza e antispam, assistenza, correzione dei problemi ordinari, controllo della velocità e presenza su Google, aggiornamento di testi e immagini e piccoli ritocchi grafici.';
-  const careTerms = 'Piano mensile obbligatorio con contratto scritto: il piano minimo è stabilito secondo funzionalità e frequenza degli aggiornamenti. Durata minima 12 mesi dalla pubblicazione; primi 30 giorni gratuiti, quindi 11 mensilità a pagamento nel primo anno. Rinnovo automatico annuale, salvo disdetta almeno 30 giorni prima della scadenza; passaggio a un piano superiore in qualsiasi momento, a uno inferiore alla scadenza annuale. Pagamento mensile entro il giorno 10. Ore mensili complessive e non cumulabili; ore extra 50 €/ora previa approvazione. La manutenzione tecnica ordinaria non riduce le ore di modifica. Nuove pagine, sezioni, funzionalità, animazioni, redesign e interventi straordinari sono valutati a parte. Assistenza dal lunedì al venerdì, festivi esclusi, via WhatsApp o email; i tempi indicano la presa in carico. Abbonamenti esterni a pagamento a carico del cliente. Nessuna garanzia di posizionamento; report e analisi visite esclusi.';
+  const careTermsList = [
+    'Contratto scritto obbligatorio, con durata minima di 12 mesi dalla pubblicazione del sito.',
+    'I primi 30 giorni sono gratuiti: nel primo anno si pagano 11 mensilità.',
+    'Il piano minimo è stabilito in base alle funzionalità del sito e a quanto spesso va aggiornato.',
+    'Pagamento mensile entro il giorno 10.',
+    'Rinnovo automatico ogni anno, salvo disdetta almeno 30 giorni prima della scadenza.',
+    'Puoi passare a un piano superiore in qualsiasi momento, a uno inferiore alla scadenza annuale.',
+    'Le ore sono mensili e non si accumulano. Le ore extra costano 50 €/ora, solo previa tua approvazione.',
+    'La manutenzione tecnica ordinaria non consuma le ore di modifica.',
+    'Nuove pagine, sezioni, funzionalità, animazioni e redesign sono preventivati a parte.',
+    'Assistenza dal lunedì al venerdì, festivi esclusi, via WhatsApp o email.',
+    'Gli abbonamenti a servizi esterni a pagamento sono a carico del cliente.',
+    'Non è garantito un posizionamento su Google; report e analisi delle visite sono esclusi.'
+  ];
+  const careTerms = careTermsList.join(' ');
   const money = n => new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
   function amount(low, high) {
     if (low == null) return 'Su preventivo';
@@ -130,5 +144,5 @@ const Listino = (() => {
     const high = rows.some(row=>row.high == null) ? null : rows.reduce((sum,row)=>sum+row.high,0);
     return {rows, total:amount(low,high), monthly:monthly(s.plan)};
   }
-  return {projects,types,styles,groups,plans,careTimes,careServices,careWhy,extra,about,amount,money,monthly,calculate,available,disclaimer,exclusions,included,careIncluded,careTerms};
+  return {projects,types,styles,groups,plans,careTimes,careServices,careWhy,extra,about,amount,money,monthly,calculate,available,disclaimer,exclusions,included,careIncluded,careTerms,careTermsList};
 })();

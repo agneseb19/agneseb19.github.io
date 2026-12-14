@@ -32,7 +32,7 @@ async function downloadQuote(quote) {
   for(const [k,v] of quote.choices)line(k+' · '+v);
   y-=12;line('Realizzazione',bold,16);
   for(const [k,v] of quote.rows)line(k+'   '+v);
-  y-=8;line('Stima indicativa   '+quote.total,bold,16,pink);line('Gestione   '+quote.plan,bold,13);
+  y-=8;line('Stima indicativa   '+quote.total,bold,16,pink);line('Manutenzione mensile   '+quote.plan,bold,13);
   y-=16;for(const n of quote.notes){line(n,regular,10);y-=5;}
   doc.getPages().forEach((p,i)=>p.drawText((i+1)+' / '+doc.getPageCount(),{x:520,y:30,size:9,font:regular}));
   const url=URL.createObjectURL(new Blob([await doc.save()],{type:'application/pdf'}));

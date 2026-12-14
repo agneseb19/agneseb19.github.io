@@ -5,14 +5,14 @@
   const key = 'ab-sitelab.preventivo.v1';
   const state = {step:0,project:'',url:'',type:'',style:'',platform:'existing',extras:{},plan:'essential'};
   const platforms = {existing:'Su piattaforma esistente',custom:'Sviluppo da zero'};
-  const titles = ['Da dove partiamo?', 'Che sito hai in mente?', 'Come vuoi raccontarti?', 'Cosa deve fare il sito?', 'Chi seguirà il sito?', 'Il tuo progetto, in dettaglio.'];
-  const phases = ['Il progetto','La struttura','L’esperienza','Le funzionalità','La gestione','Il riepilogo'];
+  const titles = ['Da dove partiamo?', 'Che sito hai in mente?', 'Come vuoi raccontarti?', 'Cosa deve fare il sito?', 'Manutenzione mensile', 'Il tuo progetto, in dettaglio.'];
+  const phases = ['Il progetto','La struttura','L’esperienza','Le funzionalità','La manutenzione','Il riepilogo'];
   const intros = [
     'Scegli il punto di partenza. Puoi tornare su ogni scelta durante la configurazione.',
     'Scegli la struttura più vicina alla tua attività. Gli esempi si aprono in una nuova scheda.',
     'Guarda come cambia l’esperienza di chi visita il sito.',
     'Apri le categorie che ti interessano. Aggiungi solo ciò che serve realizzare.',
-    'La gestione mensile è obbligatoria e regolata da contratto scritto. Hosting e dominio sono inclusi e i primi 30 giorni sono gratuiti.',
+    'Dopo la pubblicazione il sito ha bisogno di essere mantenuto. La manutenzione mensile è obbligatoria e regolata da contratto scritto: hosting e dominio sono inclusi e i primi 30 giorni sono gratuiti.',
     'Controlla le scelte, scarica la tua copia e lascia i recapiti per ricevere il preventivo definitivo.'
   ];
   const detail = {
@@ -83,7 +83,7 @@
   }
   const planIds=Object.keys(L.plans);
   function planPicker() {
-    return '<fieldset class="plan-picker"><legend class="sr">Scegli il piano di gestione</legend>'+
+    return '<fieldset class="plan-picker"><legend class="sr">Scegli il piano di manutenzione</legend>'+
       Object.entries(L.plans).map(([id,p])=>'<label class="plan-pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span class="plan-name">'+esc(p.name)+'</span><span class="plan-price">'+esc(L.money(p.price))+'<i>/mese</i></span><span class="plan-for">'+esc(p.bestFor)+'</span></label>').join('')+'</fieldset>';
   }
   // Una riga di confronto: in rosa le celle che migliorano rispetto al piano precedente.
@@ -99,19 +99,30 @@
     const head='<tr><td></td>'+planIds.map(id=>'<th scope="col" data-col="'+id+'"'+(id===state.plan?' class="sel"':'')+'>'+esc(L.plans[id].name)+'</th>').join('')+'</tr>';
     const sub=t=>'<tr class="care-sub"><th colspan="4" scope="colgroup">'+esc(t)+'</th></tr>';
     const included=from=>planIds.map((id,i)=>i>=planIds.indexOf(from)?'✓':'—');
-    const services=L.careServices.flatMap(g=>g.row?[compareRow(g.row,included(g.from))]:g.items.map(([t])=>compareRow(t,included(g.from)))).join('');
-    return '<div class="care-compare"><table><caption class="sr">Confronto dei piani di gestione</caption><thead>'+head+'</thead><tbody>'+
+    const services=L.careServices.flatMap(g=>g.items.map(([t])=>compareRow(t,included(g.from)))).join('');
+    return '<div class="care-compare"><table><caption class="sr">Confronto dei piani di manutenzione</caption><thead>'+head+'</thead><tbody>'+
       sub('Ore e tempi')+L.careTimes.map(([label,v])=>compareRow(label,v)).join('')+sub('Servizi')+services+'</tbody></table></div>'+
       '<p class="care-legend"><span class="dot" aria-hidden="true"></span>In rosa: ciò che ottieni in più rispetto al piano precedente.</p>';
   }
-  function serviceDetails() {
-    return '<div class="care-services"><h2 class="care-title">Cosa comprende ogni servizio</h2>'+L.careServices.map(g=>
-      '<h3>'+esc(g.label)+'</h3>'+g.items.map(([t,text])=>'<details class="svc"><summary>'+esc(t)+'</summary><p>'+esc(text)+'</p></details>').join('')).join('')+'</div>';
+  // Tutto ciò che comprende il piano scelto: tempi, servizi inclusi e servizi non inclusi.
+  function planDetail() {
+    const index=planIds.indexOf(state.plan), plan=L.plans[state.plan];
+    const stats=L.careTimes.map(([label,v])=>'<li><b>'+esc(v[index])+'</b><span>'+esc(label)+'</span></li>').join('');
+    const yes=[],no=[];
+    for(const g of L.careServices) for(const [title,text] of g.items) {
+      if(planIds.indexOf(g.from)<=index) yes.push('<li><span class="mark" aria-hidden="true">✓</span><div><b>'+esc(title)+'</b><p>'+esc(text)+'</p></div></li>');
+      else no.push('<li><span class="mark" aria-hidden="true">—</span><div><b>'+esc(title)+'</b><span class="tag">Dal piano '+esc(L.plans[g.from].name)+'</span><p>'+esc(text)+'</p></div></li>');
+    }
+    return '<h3 class="detail-title">Il piano '+esc(plan.name)+' comprende</h3><ul class="detail-stats">'+stats+'</ul>'+
+      '<h4 class="list-title">Servizi inclusi</h4><ul class="svc-list">'+yes.join('')+'</ul>'+
+      (no.length?'<h4 class="list-title">Non inclusi in questo piano</h4><ul class="svc-list off">'+no.join('')+'</ul>':'<p class="all-in">Questo piano comprende tutti i servizi di manutenzione.</p>');
   }
   function plans() {
     return '<h2 class="care-title">1. Scegli il piano</h2>'+planPicker()+
+      '<section id="plan-detail" class="plan-detail" aria-live="polite">'+planDetail()+'</section>'+
       '<h2 class="care-title">2. Confronta i piani</h2>'+compareTable()+
-      '<div class="care-why"><h2 class="care-title">Perché un canone mensile</h2><p>'+esc(L.careWhy)+'</p></div>'+serviceDetails();
+      '<div class="care-why"><h2 class="care-title">Perché un canone mensile</h2><p>'+esc(L.careWhy)+'</p></div>'+
+      '<h2 class="care-title">Condizioni del contratto</h2><ul class="terms-list">'+L.careTermsList.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
   }
   function conditions(label,body) {
     return '<details class="terms"><summary>'+esc(label)+'</summary><p>'+esc(body)+'</p></details>';
@@ -145,8 +156,8 @@
     const q=L.calculate(state);
     return choiceRows().map(r=>priceLine(...r)).join('')+q.rows.map(r=>priceLine(r.label,L.amount(r.low,r.high))).join('')+
       (q.rows.length===1?priceLine('Funzionalità aggiuntive','Nessuna'):'')+priceLine('Realizzazione indicativa',q.total,'summary-total')+
-      priceLine('Gestione · '+L.plans[state.plan].name,q.monthly+' · primi 30 giorni gratuiti')+notes().map(n=>'<p class="note">'+esc(n)+'</p>').join('')+
-      conditions('Cosa comprende il pacchetto',L.included)+conditions('Incluso nella gestione',L.careIncluded)+conditions('Condizioni del servizio',L.careTerms)+
+      priceLine('Manutenzione mensile · '+L.plans[state.plan].name,q.monthly+' · primi 30 giorni gratuiti')+notes().map(n=>'<p class="note">'+esc(n)+'</p>').join('')+
+      conditions('Cosa comprende il pacchetto',L.included)+conditions('Incluso nella manutenzione',L.careIncluded)+conditions('Condizioni del servizio',L.careTerms)+
       '<button type="button" id="download" class="pdf">Scarica il riepilogo PDF ↓</button><p id="pdf-status" role="status"></p>';
   }
   function render(focus=false) {
@@ -158,7 +169,7 @@
     if(n===1)html=options('type',L.types,true)+'<label class="field" id="platform-wrap" '+(state.type==='shop'?'':'hidden')+'>Come sarà sviluppato il negozio?<select id="platform">'+Object.entries(platforms).map(([v,t])=>'<option value="'+v+'" '+(v===state.platform?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
     if(n===2)html=options('style',L.styles,true);
     if(n===3)html=extras();
-    if(n===4)html=plans()+conditions('Condizioni del servizio',L.careTerms);
+    if(n===4)html=plans();
     if(n===5)html=summary();
     $('fields').innerHTML=html;
     $('request').hidden=n!==5; $('back').hidden=n===0; $('next').hidden=n===5;
@@ -171,7 +182,7 @@
       state[el.name]=el.value;
       if(el.name==='project')$('url-wrap').hidden=el.value!=='redesign';
       if(el.name==='type')$('platform-wrap').hidden=el.value!=='shop';
-      if(el.name==='plan')document.querySelectorAll('[data-col]').forEach(c=>c.classList.toggle('sel',c.dataset.col===el.value));
+      if(el.name==='plan'){document.querySelectorAll('[data-col]').forEach(c=>c.classList.toggle('sel',c.dataset.col===el.value));$('plan-detail').innerHTML=planDetail();}
     } else if(el.id==='current-url') {el.setCustomValidity('');state.url=el.value.trim();}
     else if(el.id==='platform')state.platform=el.value;
     else if(el.dataset.extra) {
@@ -211,7 +222,7 @@
   function requestText(){
     const q=L.calculate(state);
     return [...choiceRows().map(([k,v])=>k+': '+v),...q.rows.map(r=>r.label+': '+L.amount(r.low,r.high)),
-      'Realizzazione indicativa: '+q.total,'Gestione: '+L.plans[state.plan].name+' · '+q.monthly,...notes()].join('\n');
+      'Realizzazione indicativa: '+q.total,'Manutenzione mensile: '+L.plans[state.plan].name+' · '+q.monthly,...notes()].join('\n');
   }
   // Chiave pubblica di Web3Forms (non è un segreto: è pensata per stare nel sito).
   const WEB3FORMS_KEY='';
