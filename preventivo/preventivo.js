@@ -84,11 +84,11 @@
   function planCard(id,p) {
     const stats=p.stats.map(([value,label,up])=>'<li'+(up?' class="up"':'')+'><b>'+esc(value)+'</b><span>'+esc(label)+'</span></li>').join('');
     const features=p.features.map(([title,text])=>'<li><b>'+esc(title)+'</b><span>'+esc(text)+'</span></li>').join('');
-    return '<div class="option plan"><label class="pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span><strong>'+esc(p.name)+' · '+esc(L.monthly(id))+'</strong><em>'+esc(p.tagline)+'</em><small>'+esc(p.intro)+'</small></span></label>'+
+    return '<div class="option plan"><label class="pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span><strong>'+esc(p.name)+' · '+esc(L.monthly(id))+'</strong><em><b>Adatto a</b> '+esc(p.bestFor)+'</em><small>'+esc(p.summary)+'</small></span></label>'+
       '<div class="plan-body"><ul class="plan-stats" aria-label="'+esc('Tempi del piano '+p.name)+'">'+stats+'</ul><p class="plan-list-title">'+esc(p.listTitle)+'</p><ul class="plan-features">'+features+'</ul></div></div>';
   }
   function plans() {
-    return '<p class="hint">In rosa: ciò che ottieni in più rispetto al piano precedente.</p><fieldset class="options plans"><legend class="sr">'+esc(titles[state.step])+'</legend>'+
+    return '<div class="care-why"><p class="plan-list-title">Perché un canone mensile</p><p>'+esc(L.careWhy)+'</p></div><p class="hint">In rosa: ciò che ottieni in più rispetto al piano precedente.</p><fieldset class="options plans"><legend class="sr">'+esc(titles[state.step])+'</legend>'+
       Object.entries(L.plans).map(([id,p])=>planCard(id,p)).join('')+'</fieldset>';
   }
   function conditions(label,body) {

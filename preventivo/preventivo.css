@@ -425,10 +425,33 @@ dd {
 
 .pick em {
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
   font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.pick em b {
+  color: var(--pink);
+}
+
+.care-why {
+  margin: 0 0 8px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.care-why .plan-list-title {
+  margin-top: 0;
+}
+
+.care-why p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .plan-body {

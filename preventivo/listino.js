@@ -10,37 +10,41 @@ const Listino = (() => {
   // Gestione mensile obbligatoria: hosting e dominio inclusi, primi 30 giorni gratuiti.
   // Negli indicatori, "up: true" segna ciò che migliora rispetto al piano precedente.
   const plans = {
-    essential: {name:'Essential', price:150, tagline:'Il tuo sito, senza pensieri.',
-      intro:'Mi occupo personalmente della gestione del sito, dai rinnovi agli aggiornamenti, così puoi concentrarti sulla tua attività.',
-      stats:[['3 ore','Modifiche al mese'],['Ogni mese','Controlli tecnici'],['24 ore','Presa in carico'],['3 giorni','Piccole modifiche']],
-      listTitle:'La base inclusa in tutti i piani',
+    essential: {name:'Essential', price:150,
+      bestFor:'attività con contenuti che cambiano poco, come studi professionali, artigiani, negozi e locali con un sito di presentazione.',
+      summary:'Il sito resta online, sicuro e funzionante. Pago e rinnovo per te hosting, dominio e certificato di sicurezza, controllo ogni mese che tutto funzioni e aggiorno testi, foto, orari e prezzi quando ne hai bisogno.',
+      stats:[['3 ore','di modifiche al mese'],['Ogni mese','controllo completo del sito'],['Entro 24 ore','prendo in carico la richiesta'],['Entro 3 giorni','pubblico le piccole modifiche']],
+      listTitle:'Cosa comprende',
       features:[
-        ['Hosting, dominio e rinnovi','Costi inclusi nel canone. Gestisco lo spazio online, il nome del sito, le scadenze e il certificato di sicurezza SSL.'],
-        ['Privacy e sicurezza','Gestisco informative e banner dei cookie, controllo la sicurezza e proteggo i moduli dalle richieste indesiderate.'],
-        ['Controlli e assistenza tecnica','Verifico funzionalità, link, pulsanti, moduli e visualizzazione sui dispositivi. Correggo i problemi ordinari senza scalare le ore.'],
-        ['Velocità e Google','Controllo i tempi di caricamento e la presenza delle pagine su Google. Intervengo sulle prestazioni quando necessario.'],
-        ['Aggiornamenti su misura','Modifico testi, foto, prezzi, orari e recapiti; faccio piccoli ritocchi grafici. Seleziono immagini di qualità e riorganizzo le informazioni.'],
-        ['Un referente, sempre lo stesso','Mi contatti direttamente via WhatsApp o email. Ti propongo miglioramenti utili e intervengo con la tua approvazione, entro le ore disponibili.']
+        ['Hosting, dominio e certificato di sicurezza','Sono i servizi che tengono il sito online: lo spazio in cui è salvato, l’indirizzo www e il lucchetto che lo rende sicuro. Li pago e li rinnovo io e il costo è già compreso nel canone. Se scadono, il sito smette di funzionare.'],
+        ['Privacy e protezione','Mantengo in regola l’informativa privacy e il banner dei cookie, obbligatori per legge, controllo la sicurezza e proteggo i moduli di contatto dallo spam.'],
+        ['Controlli e correzione dei problemi','Verifico che pagine, link, pulsanti e moduli funzionino su computer e smartphone. Se qualcosa smette di funzionare lo sistemo senza usare le tue ore di modifica.'],
+        ['Velocità e visibilità su Google','Controllo che il sito si carichi rapidamente e che le pagine compaiano su Google. Un sito lento o difficile da trovare fa perdere clienti.'],
+        ['Aggiornamento dei contenuti','Modifico testi, foto, prezzi, orari e recapiti e faccio piccoli ritocchi grafici, entro le ore del piano. Se mi invii materiale grezzo, lo sistemo e lo organizzo io.'],
+        ['Un unico referente','Mi scrivi su WhatsApp o per email e parli sempre con me. Se noto qualcosa da migliorare te lo propongo e procedo solo con la tua approvazione.']
       ]},
-    advanced: {name:'Advanced', price:300, tagline:'La tua offerta, sempre aggiornata.',
-      intro:'Per chi vende prodotti o servizi e ha bisogno di aggiornare spesso la propria offerta online, senza occuparsi personalmente del sito.',
-      stats:[['6 ore','Modifiche al mese',true],['Ogni 2 sett.','Controlli tecnici',true],['24 ore','Presa in carico'],['2 giorni','Piccole modifiche',true]],
-      listTitle:'Tutto il piano Essential, più:',
+    advanced: {name:'Advanced', price:300,
+      bestFor:'attività che vendono prodotti o servizi e cambiano spesso prezzi, cataloghi o offerte.',
+      summary:'Comprende tutto il piano Essential, con il doppio delle ore e controlli più frequenti. In più tengo aggiornati prodotti, prezzi e promozioni e curo la visibilità su Google dei nuovi contenuti.',
+      stats:[['6 ore','di modifiche al mese',true],['Ogni 2 settimane','controllo completo del sito',true],['Entro 24 ore','prendo in carico la richiesta'],['Entro 2 giorni','pubblico le piccole modifiche',true]],
+      listTitle:'Tutto ciò che comprende Essential, più:',
       features:[
-        ['Gestione di cataloghi e prodotti','Inserisco, aggiorno e rimuovo prodotti, prezzi e descrizioni nei cataloghi già presenti.'],
-        ['Offerte e promozioni','Pubblico e aggiorno sconti, offerte, servizi e iniziative commerciali nelle sezioni esistenti, entro le ore incluse.'],
-        ['Più attenzione alla presenza su Google','Controllo gli errori che ostacolano la ricerca delle pagine su Google, aggiorno la sitemap, correggo i link e ottimizzo i nuovi contenuti.']
+        ['Cataloghi e prodotti','Aggiungo, modifico e tolgo prodotti, prezzi e descrizioni nei cataloghi del sito, così chi lo visita trova sempre l’offerta reale.'],
+        ['Offerte e promozioni','Pubblico sconti, offerte e iniziative quando servono e le tolgo alla scadenza, entro le ore del piano.'],
+        ['Controlli SEO più approfonditi','La SEO è ciò che aiuta il sito a farsi trovare su Google. Correggo gli errori che impediscono alle pagine di comparire, aggiorno la mappa del sito per Google, sistemo i link non funzionanti e preparo i nuovi contenuti per essere trovati.']
       ]},
-    dynamic: {name:'Dynamic', price:400, tagline:'Il sito segue ogni novità della tua attività.',
-      intro:'Per chi ha informazioni che cambiano di settimana in settimana: società sportive, associazioni e attività con eventi o comunicazioni frequenti.',
-      stats:[['10 ore','Modifiche al mese',true],['Ogni sett.','Controlli tecnici',true],['In giornata','Presa in carico',true],['1 giorno','Piccole modifiche',true]],
-      listTitle:'Tutto il piano Advanced, più:',
+    dynamic: {name:'Dynamic', price:400,
+      bestFor:'società sportive, associazioni e attività che pubblicano eventi, notizie o comunicazioni ogni settimana.',
+      summary:'Comprende tutto il piano Advanced, con 10 ore al mese, controlli settimanali e tempi più rapidi. In più riservo ogni settimana del tempo al tuo sito per pubblicare notizie, eventi, calendari e risultati.',
+      stats:[['10 ore','di modifiche al mese',true],['Ogni settimana','controllo completo del sito',true],['In giornata','prendo in carico la richiesta',true],['Entro 1 giorno','pubblico le piccole modifiche',true]],
+      listTitle:'Tutto ciò che comprende Advanced, più:',
       features:[
-        ['Aggiornamenti settimanali programmati','Riservo tempo ogni settimana per gli aggiornamenti concordati, entro le 10 ore mensili.'],
-        ['Notizie, eventi e calendari','Pubblico le novità e mantengo aggiornati appuntamenti, programmi, date e orari, in base alle informazioni ricevute.'],
-        ['Risultati e classifiche','Aggiorno risultati, classifiche e dati ricorrenti già presenti, ad esempio dopo le partite di una società sportiva.']
+        ['Aggiornamenti ogni settimana','Riservo ogni settimana un tempo fisso al tuo sito per gli aggiornamenti concordati, entro le 10 ore mensili. Non devi aspettare né sollecitare.'],
+        ['Notizie, eventi e calendari','Pubblico le novità e tengo aggiornati appuntamenti, programmi, date e orari con le informazioni che mi invii.'],
+        ['Risultati e classifiche','Aggiorno risultati, classifiche e dati che cambiano spesso, per esempio dopo ogni partita di una società sportiva.']
       ]}
   };
+  const careWhy = 'Un sito non si esaurisce con la pubblicazione. Hosting, dominio e certificato di sicurezza vanno pagati e rinnovati; pagine, moduli e velocità vanno controllati; contenuti e protezioni vanno aggiornati. Il canone copre questi costi e il tempo di lavoro necessario, così il sito resta online, sicuro e aggiornato senza che tu debba occupartene.';
   const groups = {
     media:'Identità e contenuti', tools:'Catalogo e servizi', connect:'Contatti e integrazioni',
     pages:'Pagine e lingue', commerce:'Extra e-commerce'
@@ -129,5 +133,5 @@ const Listino = (() => {
     const high = rows.some(row=>row.high == null) ? null : rows.reduce((sum,row)=>sum+row.high,0);
     return {rows, total:amount(low,high), monthly:monthly(s.plan)};
   }
-  return {projects,types,styles,groups,plans,extra,about,amount,money,monthly,calculate,available,disclaimer,exclusions,included,careIncluded,careTerms};
+  return {projects,types,styles,groups,plans,careWhy,extra,about,amount,money,monthly,calculate,available,disclaimer,exclusions,included,careIncluded,careTerms};
 })();
