@@ -1,5 +1,34 @@
-/* Progetti nell'ordine del portfolio aggiornato (BRACE per primo, poi VESPER, Oblò, Velaria, Ra.Ma. Piscine e OBSIDIA) */
+/* Progetti nell'ordine del portfolio aggiornato (VEGA per primo, poi BRACE, VESPER, Oblò, Velaria, Ra.Ma. Piscine e OBSIDIA) */
 window.PROJECTS = [
+ {
+  "id": "vega",
+  "name": "Vega Logistic Solution",
+  "type": "PROGETTO REALE · SITO UFFICIALE ONLINE",
+  "short": "Sito ufficiale di un'azienda di trasporto e logistica",
+  "status": "Progetto reale · sito ufficiale online",
+  "tags": [
+   "HTML5",
+   "CSS3",
+   "JAVASCRIPT",
+   "PHP",
+   "RESPONSIVE",
+   "SEO"
+  ],
+  "links": [
+   {
+    "href": "https://vegalogisticsolution.com/",
+    "label": "SITO UFFICIALE"
+   }
+  ],
+  "video": "assets/media/vega-desktop.webm",
+  "poster": "assets/media/vega-desktop.jpg",
+  "videoMobile": "assets/media/vega-mobile.webm",
+  "posterMobile": "assets/media/vega-mobile.jpg",
+  "text": [
+   "Sito ufficiale di Vega Logistic Solution, azienda di trasporto e distribuzione merci per aziende con sede a Tivoli, online su vegalogisticsolution.com. Home, Chi siamo, Servizi, Certificazioni e Contatti sono pagine dedicate, sviluppate in HTML, CSS e JavaScript senza framework, con layout pensato anche per il telefono.",
+   "Nella hero un piccolo strumento mostra distanze e tempi da Tivoli verso Roma, L'Aquila, Pescara, Napoli e Salerno e porta al preventivo; il modulo di richiesta è gestito in PHP con limite agli invii. Completano il progetto SEO con dati strutturati e anteprime social, informativa privacy e banner cookie sviluppati nel codice."
+  ]
+ },
  {
   "id": "brace",
   "name": "BRACE",
