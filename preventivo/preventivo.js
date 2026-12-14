@@ -78,10 +78,18 @@
   function options(field, values, gallery=false) {
     return '<fieldset class="options '+(gallery?'gallery':'')+'"><legend class="sr">'+esc(titles[state.step])+'</legend>'+
       Object.entries(values).map(([id,label])=>{
-        const plan=field==='plan';
-        const name=plan?label[0]+' · '+L.monthly(id):label;
-        return '<div class="option"><label class="pick"><input type="radio" name="'+field+'" value="'+id+'" '+(state[field]===id?'checked':'')+'><span><strong>'+esc(name)+'</strong><small>'+esc(plan?label[2]:detail[id])+'</small></span></label>'+(gallery?preview(id):'')+'</div>';
+        return '<div class="option"><label class="pick"><input type="radio" name="'+field+'" value="'+id+'" '+(state[field]===id?'checked':'')+'><span><strong>'+esc(label)+'</strong><small>'+esc(detail[id])+'</small></span></label>'+(gallery?preview(id):'')+'</div>';
       }).join('')+'</fieldset>';
+  }
+  function planCard(id,p) {
+    const stats=p.stats.map(([value,label,up])=>'<li'+(up?' class="up"':'')+'><b>'+esc(value)+'</b><span>'+esc(label)+'</span></li>').join('');
+    const features=p.features.map(([title,text])=>'<li><b>'+esc(title)+'</b><span>'+esc(text)+'</span></li>').join('');
+    return '<div class="option plan"><label class="pick"><input type="radio" name="plan" value="'+id+'" '+(state.plan===id?'checked':'')+'><span><strong>'+esc(p.name)+' · '+esc(L.monthly(id))+'</strong><em>'+esc(p.tagline)+'</em><small>'+esc(p.intro)+'</small></span></label>'+
+      '<div class="plan-body"><ul class="plan-stats" aria-label="'+esc('Tempi del piano '+p.name)+'">'+stats+'</ul><p class="plan-list-title">'+esc(p.listTitle)+'</p><ul class="plan-features">'+features+'</ul></div></div>';
+  }
+  function plans() {
+    return '<p class="hint">In rosa: ciò che ottieni in più rispetto al piano precedente.</p><fieldset class="options plans"><legend class="sr">'+esc(titles[state.step])+'</legend>'+
+      Object.entries(L.plans).map(([id,p])=>planCard(id,p)).join('')+'</fieldset>';
   }
   function conditions(label,body) {
     return '<details class="terms"><summary>'+esc(label)+'</summary><p>'+esc(body)+'</p></details>';
@@ -92,8 +100,8 @@
     const n=state.extras[id]||0;
     let info=L.amount(low,high);
     if(id==='language') info='+30% del prezzo base del sito per lingua. Traduzioni escluse.';
-    if(id==='catalog') info='Numero di voci. Fino a 50: 200 €. Da 51 a 100: 250 €. Oltre 100: da 300 €. Inserimento massivo escluso.';
-    return '<div class="addon"><label for="x-'+id+'"><b>'+esc(name)+'</b><small>'+esc(info)+'</small></label><input id="x-'+id+'" data-extra="'+id+'" '+(qty?'type="number" inputmode="numeric" min="0" max="9999" step="1" value="'+n+'"':'type="checkbox" '+(n?'checked':''))+'></div>';
+    if(id==='catalog') info='Indica il numero di voci. Fino a 50: 200 €. Da 51 a 100: 250 €. Oltre 100: da 300 €. Inserimento massivo escluso.';
+    return '<div class="addon"><label for="x-'+id+'"><b>'+esc(name)+'</b><span class="addon-about">'+esc(L.about[id])+'</span><small>'+esc(info)+'</small></label><input id="x-'+id+'" data-extra="'+id+'" '+(qty?'type="number" inputmode="numeric" min="0" max="9999" step="1" value="'+n+'"':'type="checkbox" '+(n?'checked':''))+'></div>';
   }
   function extras() {
     const hint=state.type==='shop'?'Il catalogo prodotti e i primi 20 prodotti sono inclusi. Se una funzione è già fornita dalla piattaforma, lasciala deselezionata.':'Il modulo di contatto standard è incluso. Scegli il modulo di prenotazione solo per le richieste di appuntamento.';
@@ -115,7 +123,7 @@
     const q=L.calculate(state);
     return choiceRows().map(r=>priceLine(...r)).join('')+q.rows.map(r=>priceLine(r.label,L.amount(r.low,r.high))).join('')+
       (q.rows.length===1?priceLine('Funzionalità aggiuntive','Nessuna'):'')+priceLine('Realizzazione indicativa',q.total,'summary-total')+
-      priceLine('Gestione · '+L.plans[state.plan][0],q.monthly+' · primi 30 giorni gratuiti')+notes().map(n=>'<p class="note">'+esc(n)+'</p>').join('')+
+      priceLine('Gestione · '+L.plans[state.plan].name,q.monthly+' · primi 30 giorni gratuiti')+notes().map(n=>'<p class="note">'+esc(n)+'</p>').join('')+
       conditions('Cosa comprende il pacchetto',L.included)+conditions('Incluso nella gestione',L.careIncluded)+conditions('Condizioni del servizio',L.careTerms)+
       '<button type="button" id="download" class="pdf">Scarica il riepilogo PDF ↓</button><p id="pdf-status" role="status"></p>';
   }
@@ -128,7 +136,7 @@
     if(n===1)html=options('type',L.types,true)+'<label class="field" id="platform-wrap" '+(state.type==='shop'?'':'hidden')+'>Come sarà sviluppato il negozio?<select id="platform">'+Object.entries(platforms).map(([v,t])=>'<option value="'+v+'" '+(v===state.platform?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
     if(n===2)html=options('style',L.styles,true);
     if(n===3)html=extras();
-    if(n===4)html=options('plan',L.plans)+conditions('Incluso in tutti i piani',L.careIncluded)+conditions('Condizioni del servizio',L.careTerms);
+    if(n===4)html=plans()+conditions('Condizioni del servizio',L.careTerms);
     if(n===5)html=summary();
     $('fields').innerHTML=html;
     $('request').hidden=n!==5; $('back').hidden=n===0; $('next').hidden=n===5;
@@ -180,7 +188,7 @@
   function requestText(){
     const q=L.calculate(state);
     return [...choiceRows().map(([k,v])=>k+': '+v),...q.rows.map(r=>r.label+': '+L.amount(r.low,r.high)),
-      'Realizzazione indicativa: '+q.total,'Gestione: '+L.plans[state.plan][0]+' · '+q.monthly,...notes()].join('\n');
+      'Realizzazione indicativa: '+q.total,'Gestione: '+L.plans[state.plan].name+' · '+q.monthly,...notes()].join('\n');
   }
   let pending=false;
   $('request').addEventListener('submit',async e=>{
@@ -243,7 +251,7 @@
       await pdfReady;
       const q=L.calculate(state);
       await downloadQuote({choices:choiceRows(),rows:q.rows.map(r=>[r.label,L.amount(r.low,r.high)]),total:q.total,
-        plan:L.plans[state.plan][0]+' · '+q.monthly,notes:[...notes(),L.included,L.careIncluded,L.careTerms]});
+        plan:L.plans[state.plan].name+' · '+q.monthly,notes:[...notes(),L.included,L.careIncluded,L.careTerms]});
       status.textContent='Il PDF è pronto per il download.';
     } catch {pdfReady=null;status.textContent='Download non riuscito. Riprova.';} finally {button.disabled=false;}
   });
