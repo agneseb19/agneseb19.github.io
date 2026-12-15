@@ -1,0 +1,11 @@
+#!/bin/sh
+# Blocca il commit se l'HTML statico (schede, competenze, lingue, JSON-LD) non corrisponde ad assets/data.js.
+# Attivazione, una volta per ogni copia del repository:  git config core.hooksPath .githooks
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: Node.js non trovato, impossibile verificare l'allineamento con assets/data.js." >&2
+  exit 1
+fi
+node tools/prerender.mjs --check || {
+  echo "Commit bloccato: esegui  node tools/prerender.mjs  e aggiungi i file aggiornati." >&2
+  exit 1
+}

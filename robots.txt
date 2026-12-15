@@ -1,0 +1,7 @@
+# agneseb19.github.io: vale per tutto il dominio, compresi i repository di progetto (/brace/, /vesper/ ...).
+# Nessun blocco: le pagine da escludere usano <meta name="robots" content="noindex">,
+# che i motori leggono solo se possono scaricare la pagina.
+User-agent: *
+Allow: /
+
+Sitemap: https://agneseb19.github.io/sitemap.xml

@@ -1,0 +1,15 @@
+# Controlla a ogni push che l'HTML statico corrisponda ad assets/data.js
+# (copre anche i commit fatti senza l'hook locale, per esempio dal sito di GitHub).
+name: Controllo HTML statico
+on:
+  push:
+  pull_request:
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/prerender.mjs --check

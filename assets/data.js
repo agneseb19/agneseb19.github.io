@@ -1,4 +1,8 @@
-/* Progetti nell'ordine del portfolio aggiornato (VEGA per primo, poi BRACE, VESPER, Oblò, Velaria, Ra.Ma. Piscine e OBSIDIA) */
+/* Progetti nell'ordine del portfolio aggiornato (VEGA per primo, poi BRACE, VESPER, Oblò, Velaria, Ra.Ma. Piscine e OBSIDIA).
+   UNICA FONTE dei dati: le schede di home e portfolio, competenze, lingue e dati strutturati
+   sono scritti nell'HTML statico da tools/prerender.mjs.
+   Dopo ogni modifica a questo file esegui:  node tools/prerender.mjs
+   (il commit viene bloccato se l'HTML non è allineato) */
 window.PROJECTS = [
  {
   "id": "vega",
@@ -326,3 +330,14 @@ window.PROJECTS = [
   ]
  }
 ];
+
+/* Competenze e lingue della sezione "Chi sono" (home) */
+window.SKILLS = [
+ ["Front-end", ["HTML5", "CSS3", "JavaScript", "Responsive Design"]],
+ ["UI/UX Design", ["Figma", "UI Design", "Gerarchia visiva", "UX basics", "Prototyping"]],
+ ["CMS", ["WordPress", "Elementor", "Altervista"]],
+ ["Strumenti", ["Visual Studio Code", "Git", "GitHub", "Chrome DevTools"]],
+ ["AI & Innovazione", ["AI Generativa", "Prompt Engineering", "Figma Make", "Stitch"]],
+ ["Animazioni & 3D", ["GSAP", "Three.js", "CSS Animations", "Scroll Animations"]]
+];
+window.LANGS = [["Italiano", "Madrelingua", 100], ["Inglese", "C1 · Attestato universitario", 85], ["Spagnolo", "C1 · Attestato universitario", 85], ["Francese", "A1", 20]];
