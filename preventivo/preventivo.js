@@ -62,7 +62,7 @@
   }
   function update() {
     const quote=L.calculate(state);
-    $('price').textContent = !state.type ? 'Da definire' : quote.total;
+    $('price').textContent = !state.type || !state.style ? 'Da definire' : quote.total;
     $('monthly').textContent = quote.monthly;
     $('choices').innerHTML=choiceRows().filter(r=>r[0]!=='Sito attuale').map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v||'—')+'</dd></div>').join('');
     const field=['project','type','style'][state.step];
