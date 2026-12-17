@@ -131,7 +131,8 @@ const person = {
   url: SITE,
   image: abs("images/profile.png"),
   jobTitle: "Web designer & front-end developer",
-  description: "Progetto e sviluppo siti web statici e dinamici, esperienze 3D e interfacce interattive.",
+  description: "Progetto e sviluppo siti web animati su misura, esperienze 3D e interfacce interattive. Freelance a Colleferro, per clienti in tutta Italia e all'estero.",
+  homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Colleferro", addressRegion: "Lazio", addressCountry: "IT" } },
   email: "mailto:agnese.barnaba19@gmail.com",
   brand: { "@type": "Brand", name: SITE_NAME, alternateName: "A/B SiteLab", logo: abs("assets/brand/logo-ab-sitelab.jpg") },
   alumniOf: UNIVERSITY,
@@ -177,11 +178,28 @@ const work = p => {
   return item;
 };
 
+/* attività di servizio senza sede aperta al pubblico: niente indirizzo stradale, solo zona servita */
+const service = {
+  "@type": "ProfessionalService",
+  "@id": SITE + "#service",
+  name: SITE_NAME,
+  url: SITE,
+  image: abs("assets/brand/logo-ab-sitelab.jpg"),
+  description: "Realizzazione di siti web animati e su misura, freelance. Lavoro da Colleferro con clienti in tutta Italia e all'estero.",
+  founder: { "@id": PERSON_ID },
+  serviceType: ["Realizzazione siti web", "Siti web animati", "Web design", "Sviluppo front-end"],
+  areaServed: [
+    ...["Colleferro", "Valmontone", "Artena", "Segni", "Velletri", "Labico", "Roma"].map(name => ({ "@type": "City", name })),
+    { "@type": "Country", name: "Italia" }
+  ]
+};
+
 const homeLd = {
   "@context": "https://schema.org",
   "@graph": [
     person,
     website,
+    service,
     {
       "@type": "ProfilePage",
       "@id": SITE + "#webpage",
