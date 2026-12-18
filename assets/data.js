@@ -1,4 +1,4 @@
-/* Progetti nell'ordine del portfolio aggiornato (VEGA per primo, poi BRACE, VESPER, Oblò, Velaria, Ra.Ma. Piscine e OBSIDIA).
+/* Progetti nell'ordine del portfolio aggiornato (VEGA per primo, poi OFFDUTY, BRACE, VESPER, Oblò, Velaria, Ra.Ma. Piscine e OBSIDIA).
    UNICA FONTE dei dati: le schede di home e portfolio, competenze, lingue e dati strutturati
    sono scritti nell'HTML statico da tools/prerender.mjs.
    Dopo ogni modifica a questo file esegui:  node tools/prerender.mjs
@@ -31,6 +31,38 @@ window.PROJECTS = [
   "text": [
    "Sito ufficiale di Vega Logistic Solution, azienda di trasporto e distribuzione merci per aziende con sede a Tivoli, online su vegalogisticsolution.com. Home, Chi siamo, Servizi, Certificazioni e Contatti sono pagine dedicate, sviluppate in HTML, CSS e JavaScript senza framework, con layout pensato anche per il telefono.",
    "Nella hero un piccolo strumento mostra distanze e tempi da Tivoli verso Roma, L'Aquila, Pescara, Napoli e Salerno e porta al preventivo; il modulo di richiesta è gestito in PHP con limite agli invii. Completano il progetto SEO con dati strutturati e anteprime social, informativa privacy e banner cookie sviluppati nel codice."
+  ]
+ },
+ {
+  "id": "offduty",
+  "name": "OFFDUTY",
+  "type": "PROGETTO PERSONALE · CONCEPT E-COMMERCE",
+  "short": "E-commerce concept per un marchio di casualwear losangelino",
+  "status": "Concept · online",
+  "tags": [
+   "HTML5",
+   "CSS3",
+   "JAVASCRIPT",
+   "RESPONSIVE",
+   "UI DESIGN"
+  ],
+  "links": [
+   {
+    "href": "https://agneseb19.github.io/offduty/",
+    "label": "LIVE PROJECT"
+   },
+   {
+    "href": "https://github.com/agneseb19/offduty",
+    "label": "GITHUB"
+   }
+  ],
+  "video": "assets/media/offduty-desktop.webm",
+  "poster": "assets/media/offduty-desktop.jpg",
+  "videoMobile": "assets/media/offduty-mobile.webm",
+  "posterMobile": "assets/media/offduty-mobile.jpg",
+  "text": [
+   "Concept di e-commerce per OFFDUTY Supply Co., marchio di casualwear di fantasia di Los Angeles. Sviluppato in HTML, CSS e JavaScript puri, senza framework né build. La hero «Try the Look» è una passerella interattiva: sei look a figura intera tra cui scorrere, con i pezzi indicati da pin cliccabili e la possibilità di aggiungere l'intero look al carrello con uno sconto.",
+   "Il catalogo di 19 prodotti, le schede prodotto con taglie e il carrello (salvato in localStorage, checkout solo dimostrativo) condividono un linguaggio editoriale minimale: tipografia Archivo, palette bianco, bone e inchiostro con un solo accento arancione sicurezza. Nome, prodotti e prezzi sono inventati; accessibilità, focus visibile e prefers-reduced-motion rispettati, versione mobile curata."
   ]
  },
  {
@@ -327,38 +359,6 @@ window.PROJECTS = [
   "posterMobile": "assets/media/ecomedica-mobile.jpg",
   "text": [
    "Progetto personale e non commissionato di redesign del sito Ecomedica, realizzato a scopo di esercitazione e non ancora completo. Ho ripensato l'interfaccia e l'organizzazione dei contenuti, lavorando sulla navigazione, sulla presentazione delle prestazioni e sull'esperienza utente attraverso HTML, CSS e JavaScript."
-  ]
- },
- {
-  "id": "offduty",
-  "name": "OFFDUTY",
-  "type": "PROGETTO PERSONALE · CONCEPT E-COMMERCE",
-  "short": "E-commerce concept per un marchio di casualwear losangelino",
-  "status": "Concept · online",
-  "tags": [
-   "HTML5",
-   "CSS3",
-   "JAVASCRIPT",
-   "RESPONSIVE",
-   "UI DESIGN"
-  ],
-  "links": [
-   {
-    "href": "https://agneseb19.github.io/offduty/",
-    "label": "LIVE PROJECT"
-   },
-   {
-    "href": "https://github.com/agneseb19/offduty",
-    "label": "GITHUB"
-   }
-  ],
-  "video": "assets/media/offduty-desktop.webm",
-  "poster": "assets/media/offduty-desktop.jpg",
-  "videoMobile": "assets/media/offduty-mobile.webm",
-  "posterMobile": "assets/media/offduty-mobile.jpg",
-  "text": [
-   "Concept di e-commerce per OFFDUTY Supply Co., marchio di casualwear di fantasia di Los Angeles. Sviluppato in HTML, CSS e JavaScript puri, senza framework né build. La hero «Try the Look» è una passerella interattiva: sei look a figura intera tra cui scorrere, con i pezzi indicati da pin cliccabili e la possibilità di aggiungere l'intero look al carrello con uno sconto.",
-   "Il catalogo di 19 prodotti, le schede prodotto con taglie e il carrello (salvato in localStorage, checkout solo dimostrativo) condividono un linguaggio editoriale minimale: tipografia Archivo, palette bianco, bone e inchiostro con un solo accento arancione sicurezza. Nome, prodotti e prezzi sono inventati; accessibilità, focus visibile e prefers-reduced-motion rispettati, versione mobile curata."
   ]
  }
 ];
