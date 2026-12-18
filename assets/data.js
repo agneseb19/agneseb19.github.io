@@ -328,6 +328,38 @@ window.PROJECTS = [
   "text": [
    "Progetto personale e non commissionato di redesign del sito Ecomedica, realizzato a scopo di esercitazione e non ancora completo. Ho ripensato l'interfaccia e l'organizzazione dei contenuti, lavorando sulla navigazione, sulla presentazione delle prestazioni e sull'esperienza utente attraverso HTML, CSS e JavaScript."
   ]
+ },
+ {
+  "id": "offduty",
+  "name": "OFFDUTY",
+  "type": "PROGETTO PERSONALE · CONCEPT E-COMMERCE",
+  "short": "E-commerce concept per un marchio di casualwear losangelino",
+  "status": "Concept · online",
+  "tags": [
+   "HTML5",
+   "CSS3",
+   "JAVASCRIPT",
+   "RESPONSIVE",
+   "UI DESIGN"
+  ],
+  "links": [
+   {
+    "href": "https://agneseb19.github.io/offduty/",
+    "label": "LIVE PROJECT"
+   },
+   {
+    "href": "https://github.com/agneseb19/offduty",
+    "label": "GITHUB"
+   }
+  ],
+  "video": "assets/media/offduty-desktop.webm",
+  "poster": "assets/media/offduty-desktop.jpg",
+  "videoMobile": "assets/media/offduty-mobile.webm",
+  "posterMobile": "assets/media/offduty-mobile.jpg",
+  "text": [
+   "Concept di e-commerce per OFFDUTY Supply Co., marchio di casualwear di fantasia di Los Angeles. Sviluppato in HTML, CSS e JavaScript puri, senza framework né build. La hero «Try the Look» è una passerella interattiva: sei look a figura intera tra cui scorrere, con i pezzi indicati da pin cliccabili e la possibilità di aggiungere l'intero look al carrello con uno sconto.",
+   "Il catalogo di 19 prodotti, le schede prodotto con taglie e il carrello (salvato in localStorage, checkout solo dimostrativo) condividono un linguaggio editoriale minimale: tipografia Archivo, palette bianco, bone e inchiostro con un solo accento arancione sicurezza. Nome, prodotti e prezzi sono inventati; accessibilità, focus visibile e prefers-reduced-motion rispettati, versione mobile curata."
+  ]
  }
 ];
 
